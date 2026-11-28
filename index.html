@@ -100,6 +100,29 @@
     background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
   .focus-item h3{margin:0 0 7px;font-size:18px;font-weight:700}
   .focus-item p{margin:0;color:var(--mute);font-size:14.5px}
+
+  /* ---------- animations ---------- */
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:var(--cy);
+    vertical-align:text-bottom;margin-left:5px;animation:blink 1.05s steps(1) infinite}
+  @keyframes gradmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  h1 .grad{background-size:220% 220%;animation:gradmove 7s ease infinite}
+  .chip b,.card .kind,.focus-item .num{background-size:220% 220%;animation:gradmove 9s ease infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.45)}70%{box-shadow:0 0 0 8px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+  .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gn);
+    margin-right:8px;vertical-align:1px;animation:pulse 2.2s ease-out infinite}
+  @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(36px,22px)}100%{transform:translate(0,0)}}
+  .glow{animation:drift 16s ease-in-out infinite}
+  .glow.b{animation-duration:21s}
+  .glow.c{animation-duration:26s}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .avatar{animation:floaty 7s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
   footer{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);
     font-size:13.5px;text-align:center}
   footer a{color:var(--cy);text-decoration:none}
@@ -111,7 +134,7 @@
 <main>
   <div class="hero">
     <img class="avatar" src="photo.jpg" alt="Ihar Chelyshau">
-    <div class="term mono"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-text">ihar@portfolio: ~ $ whoami</span></div>
+    <div class="term mono"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-text">ihar@portfolio: ~ $ <span id="typed">whoami</span></span><span class="cursor"></span></div>
     <h1>Ihar <span class="grad">Chelyshau</span></h1>
     <p class="role">Penetration Tester · <span class="serif">web application &amp; API security</span> · Active Directory</p>
     <p class="tagline">10+ years in information security. Independent penetration tester and security consultant since 2022: internal and external network, web application and API testing for clients, under written rules of engagement, with full written reports.</p>
@@ -126,30 +149,30 @@
       <a class="btn" href="https://tryhackme.com/p/iharchelyshau" target="_blank" rel="noopener">TryHackMe</a>
       <a class="btn" href="mailto:ihar.chelyshau@gmail.com">Email</a>
     </div>
-    <p class="status mono">[ status: open to penetration testing engagements ]</p>
+    <p class="status mono"><span class="status-dot"></span>[ status: open to penetration testing engagements ]</p>
   </div>
 
-  <section>
+  <section class="reveal">
     <div class="path mono">~/focus</div>
     <h2>Focus <span class="serif">areas</span></h2>
     <p class="section-sub">What I test, and how I work.</p>
     <div class="focus-grid">
-      <div class="focus-item">
+      <div class="focus-item reveal">
         <div class="num mono">01</div>
         <h3>Network penetration testing</h3>
         <p>Internal and external testing, from initial access to lateral movement and pivoting across segmented networks.</p>
       </div>
-      <div class="focus-item">
+      <div class="focus-item reveal">
         <div class="num mono">02</div>
         <h3>Web application &amp; API testing</h3>
         <p>Manual, OWASP-driven methodology: authentication and authorization abuse, business logic, injection classes.</p>
       </div>
-      <div class="focus-item">
+      <div class="focus-item reveal">
         <div class="num mono">03</div>
         <h3>Active Directory</h3>
         <p>Enumeration, Kerberos attacks, privilege escalation and full attack paths from a single foothold to domain compromise.</p>
       </div>
-      <div class="focus-item">
+      <div class="focus-item reveal">
         <div class="num mono">04</div>
         <h3>Vulnerability assessment</h3>
         <p>The full management cycle: scanning, validation, risk-based prioritization, remediation support and retest.</p>
@@ -157,33 +180,33 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="path mono">~/write-ups</div>
     <h2>Write-<span class="serif">ups</span></h2>
     <p class="section-sub">Methodology and attack paths, written in the first person from my own lab work.</p>
     <div class="grid">
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Write-up</div>
         <h3>Kerberoasting in Practice</h3>
         <p>From service tickets to Active Directory compromise: requesting TGS tickets, cracking them offline, and what the attack path looks like end to end.</p>
         <div class="tags"><span>Active Directory</span><span>Kerberos</span><span>Credential access</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/03-kerberoasting-ad-attack-path.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Write-up</div>
         <h3>Network Pivoting Techniques: A Practical Comparison</h3>
         <p>Chisel, sshuttle and Meterpreter port forwarding compared on the same lab network: setup, reliability and when each one earns its place.</p>
         <div class="tags"><span>Pivoting</span><span>Chisel</span><span>sshuttle</span><span>Meterpreter</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/01-pivoting-techniques.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Write-up</div>
         <h3>Manual SQL Injection Methodology</h3>
         <p>A hands-on SQL injection workflow: detection, enumeration and exploitation by hand before reaching for automation.</p>
         <div class="tags"><span>SQLi</span><span>Web security</span><span>Manual testing</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/04-manual-sqli-methodology.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Lab notes</div>
         <h3>From Source Code Review to Remote Code Execution</h3>
         <p>A lab walkthrough: following a code path in a training application from a suspicious parameter to remote code execution.</p>
@@ -193,47 +216,47 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="path mono">~/academy</div>
     <h2>Academy <span class="serif">series</span></h2>
     <p class="section-sub">First-person notes from PortSwigger Web Security Academy labs: the point of each topic, the patterns that matter, and the checklist I run first now.</p>
     <div class="grid">
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>JWT Attacks</h3>
         <p>Algorithm confusion, weak secrets and header injection - how token trust breaks.</p>
         <div class="tags"><span>JWT</span><span>Authentication</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/08-jwt-attacks-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>OWASP API Security</h3>
         <p>Broken object level authorization, mass assignment and the API flaws that scanners miss.</p>
         <div class="tags"><span>API security</span><span>BOLA</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/09-api-security-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>Server-Side Template Injection</h3>
         <p>From a reflected string to code execution: identifying the engine and escaping the sandbox.</p>
         <div class="tags"><span>SSTI</span><span>RCE</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/10-ssti-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>SQL Injection</h3>
         <p>UNION attacks, blind extraction and database enumeration across the Academy lab set.</p>
         <div class="tags"><span>SQLi</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/07-sqli-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>SSRF</h3>
         <p>Server-side request forgery against internal services, cloud metadata and allowlist bypasses.</p>
         <div class="tags"><span>SSRF</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/06-ssrf-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>Access Control</h3>
         <p>Privilege escalation, IDOR and unprotected functionality - where authorization checks quietly fail.</p>
@@ -248,5 +271,25 @@
     <a href="https://github.com/chelyshau/security-writeups" target="_blank" rel="noopener">GitHub repository</a>.
   </footer>
 </main>
+
+<script>
+  // typing effect for the terminal line
+  (function(){
+    var el=document.getElementById('typed'); if(!el) return;
+    var word=el.textContent, i=0; el.textContent='';
+    function tick(){ if(i<=word.length){ el.textContent=word.slice(0,i); i++;
+      setTimeout(tick, i===1?450:110); } }
+    tick();
+  })();
+  // scroll reveal
+  (function(){
+    var items=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ items.forEach(function(n){n.classList.add('in')}); return; }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    items.forEach(function(n){ io.observe(n); });
+  })();
+</script>
 </body>
 </html>
