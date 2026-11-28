@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ihar Chelyshau · Penetration Tester</title>
+<meta name="description" content="Penetration tester. Web application and API security, Active Directory, internal and external network testing. PNPT, CEH, PT1. Lab write-ups and methodology notes.">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#9da7b3; --accent:#58a6ff; --green:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height:1.55; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+  .prompt { color: var(--green); }
+  h1 { font-size: 30px; margin: 6px 0 4px; }
+  h2 { font-size: 19px; margin: 40px 0 14px; color: var(--text); }
+  .role { color: var(--accent); font-size: 16px; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .links a { color: var(--accent); text-decoration: none; margin-right: 18px; }
+  .links a:hover { text-decoration: underline; }
+  .certs { color: var(--muted); font-size: 14px; }
+  .certs b { color: var(--text); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card .kind { color: var(--green); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .card h3 { margin: 6px 0 8px; font-size: 16px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  .tags { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; margin-right: 6px; display: inline-block; margin-bottom: 4px; }
+  .card a { color: var(--accent); text-decoration: none; font-size: 14px; }
+  .card a:hover { text-decoration: underline; }
+  ul.focus { color: var(--muted); padding-left: 18px; margin: 0; }
+  ul.focus li { margin-bottom: 6px; }
+  ul.focus b { color: var(--text); font-weight: 600; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <div><span class="prompt">$</span> whoami</div>
+  <h1>Ihar Chelyshau</h1>
+  <p class="role">Penetration Tester · Web Application &amp; API Security · Active Directory</p>
+  <p class="sub">10+ years in information security. Independent penetration tester and security consultant since 2022: internal and external network, web application and API testing for clients, under written rules of engagement, with full written reports.</p>
+  <p class="certs"><b>PNPT</b> (TCM Security, 2026) · <b>PT1</b> (TryHackMe, 2026) · <b>CEH</b> (EC-Council)</p>
+  <p class="links">
+    <a href="https://www.linkedin.com/in/ihar-chelyshau" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/chelyshau/security-writeups" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://tryhackme.com/p/iharchelyshau" target="_blank" rel="noopener">TryHackMe</a>
+    <a href="mailto:ihar.chelyshau@gmail.com">Email</a>
+  </p>
+
+  <h2><span class="prompt">$</span> ls ./focus</h2>
+  <ul class="focus">
+    <li><b>Network penetration testing</b> - internal and external, from initial access to lateral movement and pivoting</li>
+    <li><b>Web application and API testing</b> - manual methodology, OWASP-driven, authentication and authorization abuse</li>
+    <li><b>Active Directory</b> - enumeration, Kerberos attacks, privilege escalation and attack paths</li>
+    <li><b>Vulnerability assessment</b> - the full management cycle: scanning, validation, prioritization, retest</li>
+  </ul>
+
+  <h2><span class="prompt">$</span> ls ./writeups</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="kind">write-up</div>
+      <h3>Kerberoasting in Practice</h3>
+      <p>From service tickets to Active Directory compromise: requesting TGS tickets, cracking them offline, and what the attack path looks like end to end.</p>
+      <div class="tags"><span>Active Directory</span><span>Kerberos</span><span>Credential access</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/03-kerberoasting-ad-attack-path.md" target="_blank" rel="noopener">Read the write-up</a>
+    </div>
+    <div class="card">
+      <div class="kind">write-up</div>
+      <h3>Network Pivoting Techniques: A Practical Comparison</h3>
+      <p>Chisel, sshuttle and Meterpreter port forwarding compared on the same lab network: setup, reliability and when each one earns its place.</p>
+      <div class="tags"><span>Pivoting</span><span>Chisel</span><span>sshuttle</span><span>Meterpreter</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/01-pivoting-techniques.md" target="_blank" rel="noopener">Read the write-up</a>
+    </div>
+    <div class="card">
+      <div class="kind">write-up</div>
+      <h3>Manual SQL Injection Methodology</h3>
+      <p>A hands-on SQL injection workflow: detection, enumeration and exploitation by hand before reaching for automation.</p>
+      <div class="tags"><span>SQLi</span><span>Web security</span><span>Manual testing</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/04-manual-sqli-methodology.md" target="_blank" rel="noopener">Read the write-up</a>
+    </div>
+    <div class="card">
+      <div class="kind">lab notes</div>
+      <h3>From Source Code Review to Remote Code Execution</h3>
+      <p>A lab walkthrough: following a code path in a training application from a suspicious parameter to remote code execution.</p>
+      <div class="tags"><span>Lab</span><span>RCE</span><span>Web security</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/02-git-server-code-review-rce.md" target="_blank" rel="noopener">Read the write-up</a>
+    </div>
+  </div>
+
+  <h2><span class="prompt">$</span> ls ./academy-series</h2>
+  <p class="sub">First-person notes from PortSwigger Web Security Academy labs: the point of each topic, the patterns that matter, and the checklist I run first now.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="kind">academy</div>
+      <h3>JWT Attacks</h3>
+      <p>Algorithm confusion, weak secrets and header injection - how token trust breaks.</p>
+      <div class="tags"><span>JWT</span><span>Authentication</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/08-jwt-attacks-academy-labs.md" target="_blank" rel="noopener">Read the notes</a>
+    </div>
+    <div class="card">
+      <div class="kind">academy</div>
+      <h3>OWASP API Security</h3>
+      <p>Broken object level authorization, mass assignment and the API flaws that scanners miss.</p>
+      <div class="tags"><span>API security</span><span>BOLA</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/09-api-security-academy-labs.md" target="_blank" rel="noopener">Read the notes</a>
+    </div>
+    <div class="card">
+      <div class="kind">academy</div>
+      <h3>Server-Side Template Injection</h3>
+      <p>From a reflected string to code execution: identifying the engine and escaping the sandbox.</p>
+      <div class="tags"><span>SSTI</span><span>RCE</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/10-ssti-academy-labs.md" target="_blank" rel="noopener">Read the notes</a>
+    </div>
+    <div class="card">
+      <div class="kind">academy</div>
+      <h3>SQL Injection</h3>
+      <p>UNION attacks, blind extraction and database enumeration across the Academy lab set.</p>
+      <div class="tags"><span>SQLi</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/07-sqli-academy-labs.md" target="_blank" rel="noopener">Read the notes</a>
+    </div>
+    <div class="card">
+      <div class="kind">academy</div>
+      <h3>SSRF</h3>
+      <p>Server-side request forgery against internal services, cloud metadata and allowlist bypasses.</p>
+      <div class="tags"><span>SSRF</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/06-ssrf-labs.md" target="_blank" rel="noopener">Read the notes</a>
+    </div>
+    <div class="card">
+      <div class="kind">academy</div>
+      <h3>Access Control</h3>
+      <p>Privilege escalation, IDOR and unprotected functionality - where authorization checks quietly fail.</p>
+      <div class="tags"><span>Access control</span><span>IDOR</span></div>
+      <a href="https://github.com/chelyshau/security-writeups/blob/main/05-access-control-labs.md" target="_blank" rel="noopener">Read the notes</a>
+    </div>
+  </div>
+
+  <footer>
+    All write-ups are from training labs and my own methodology notes. Full texts live in the
+    <a href="https://github.com/chelyshau/security-writeups" target="_blank" rel="noopener">GitHub repository</a>.
+  </footer>
+</main>
+</body>
+</html>
