@@ -57,6 +57,8 @@
   .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
   .chip{border:1px solid var(--line);background:var(--tile);border-radius:999px;
     padding:6px 15px;font-size:13.5px}
+  a.chip{color:inherit;text-decoration:none;transition:.2s}
+  a.chip:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
   .chip b{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
   .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   .btn{display:inline-block;padding:10px 20px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;
@@ -210,9 +212,9 @@
     <p class="role">Penetration Tester · <span class="serif">web application &amp; API security</span> · Active Directory</p>
     <p class="tagline">10+ years in information security. Independent penetration tester and security consultant since 2022: internal and external network, web application and API testing for clients, under written rules of engagement, with full written reports.</p>
     <div class="chips">
-      <span class="chip"><b>PNPT</b> · TCM Security, 2026</span>
-      <span class="chip"><b>PT1</b> · TryHackMe, 2026</span>
-      <span class="chip"><b>CEH</b> · EC-Council</span>
+      <a class="chip" href="https://certified.tcm-sec.com/d48dad12-2244-4bde-b450-2a9a966f810e#acc.GHBxRAWc" target="_blank" rel="noopener"><b>PNPT</b> · TCM Security, 2026</a>
+      <a class="chip" href="https://assets.tryhackme.com/certification-certificate/69e35ca59f6cf2749fa71694.pdf" target="_blank" rel="noopener"><b>PT1</b> · TryHackMe, 2026</a>
+      <a class="chip" href="https://aspen.eccouncil.org/VerifyBadge?type=certification&amp;a=TWcUoFJ4Gxyr5YmWviOUVWgKIaU5TMx7ug1ygEDJ9ps=" target="_blank" rel="noopener"><b>CEH</b> · EC-Council</a>
     </div>
     <div class="links">
       <a class="btn primary" href="https://github.com/chelyshau/security-writeups" target="_blank" rel="noopener">GitHub write-ups</a>
