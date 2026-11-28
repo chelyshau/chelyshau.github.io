@@ -186,6 +186,17 @@
   .card,.focus-item,.eq-panel{background:var(--tile2)}
   .card::after{display:none}
   .eq .bar,.eq .col:nth-child(2) .bar,.eq .col:nth-child(4) .bar,.eq .col:nth-child(6) .bar{background:var(--cy)}
+
+  .viz{background:rgba(10,13,19,.6);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px 6px;margin:12px 0 14px}
+  .viz svg{width:100%;height:auto;display:block}
+  .viz text{fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px}
+  .viz .sub{fill:var(--mute);font-size:9.5px}
+  .viz .acc{fill:var(--cy)}
+  .viz .node{fill:rgba(21,26,36,.9);stroke:rgba(255,255,255,.25)}
+  .viz .node.hot{stroke:var(--cy)}
+  .viz .link{stroke:rgba(255,255,255,.3);stroke-width:1.2;fill:none}
+  .viz .flow{stroke:var(--cy);stroke-width:1.4;fill:none;stroke-dasharray:4 6;animation:dashmove 1.4s linear infinite}
   *{font-weight:400 !important}
 </style>
 </head>
@@ -297,6 +308,19 @@
       <div class="card reveal">
         <div class="kind">Write-up</div>
         <h3>Kerberoasting in Practice</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <line class="link" x1="78" y1="42" x2="128" y2="42"/><line class="link" x1="192" y1="42" x2="242" y2="42"/>
+        <path class="flow" d="M78 42 L128 42"/><path class="flow" d="M192 42 L242 42"/>
+        <circle r="3.5" fill="#6ea3c4"><animateMotion dur="1.5s" repeatCount="indefinite" path="M78 42 L128 42"/></circle>
+        <circle r="3.5" fill="#93a1bd"><animateMotion dur="1.5s" begin="0.6s" repeatCount="indefinite" path="M192 42 L242 42"/></circle>
+        <rect class="node" x="8" y="24" width="70" height="36" rx="7"/><text x="43" y="46" text-anchor="middle">client</text>
+        <rect class="node hot" x="128" y="24" width="64" height="36" rx="7"/><text x="160" y="46" text-anchor="middle">KDC</text>
+        <rect class="node" x="242" y="24" width="70" height="36" rx="7"/><text x="277" y="46" text-anchor="middle">service</text>
+        <text class="sub" x="103" y="18" text-anchor="middle">TGS-REQ</text><text class="sub" x="217" y="18" text-anchor="middle">ticket</text>
+        <text class="sub" x="8" y="86">cracking the ticket hash</text>
+        <rect x="8" y="94" width="304" height="8" rx="4" fill="rgba(255,255,255,.08)"/>
+        <rect x="8" y="94" height="8" rx="4" fill="#6ea3c4"><animate attributeName="width" values="30;270;30" dur="4.5s" repeatCount="indefinite"/></rect>
+      </svg></div>
         <p>From service tickets to Active Directory compromise: requesting TGS tickets, cracking them offline, and what the attack path looks like end to end.</p>
         <div class="tags"><span>Active Directory</span><span>Kerberos</span><span>Credential access</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/03-kerberoasting-ad-attack-path.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
@@ -304,6 +328,18 @@
       <div class="card reveal">
         <div class="kind">Write-up</div>
         <h3>Network Pivoting Techniques: A Practical Comparison</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <path d="M43 30 Q160 -14 277 30" class="flow"/>
+        <line class="link" x1="78" y1="66" x2="126" y2="66"/><line class="link" x1="194" y1="66" x2="242" y2="66"/>
+        <circle r="3.5" fill="#6ea3c4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M43 30 Q160 -14 277 30"/></circle>
+        <line x1="110" y1="34" x2="110" y2="98" stroke="#b6a58e" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <line x1="210" y1="34" x2="210" y2="98" stroke="#b6a58e" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <text class="sub" x="110" y="112" text-anchor="middle">segment A</text><text class="sub" x="210" y="112" text-anchor="middle">segment B</text>
+        <rect class="node" x="8" y="48" width="70" height="36" rx="7"/><text x="43" y="70" text-anchor="middle">attacker</text>
+        <rect class="node hot" x="126" y="48" width="68" height="36" rx="7"/><text x="160" y="70" text-anchor="middle">host A</text>
+        <rect class="node" x="242" y="48" width="70" height="36" rx="7"/><text x="277" y="70" text-anchor="middle">host B</text>
+        <text class="sub" x="160" y="14" text-anchor="middle">encrypted tunnel</text>
+      </svg></div>
         <p>Chisel, sshuttle and Meterpreter port forwarding compared on the same lab network: setup, reliability and when each one earns its place.</p>
         <div class="tags"><span>Pivoting</span><span>Chisel</span><span>sshuttle</span><span>Meterpreter</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/01-pivoting-techniques.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
@@ -311,6 +347,16 @@
       <div class="card reveal">
         <div class="kind">Write-up</div>
         <h3>Manual SQL Injection Methodology</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node hot" x="8" y="10" width="200" height="26" rx="6"/>
+        <text x="16" y="27" fill="#6ea3c4">id = 1' OR 1=1 --</text>
+        <rect class="node" x="216" y="10" width="96" height="26" rx="6"/><text x="264" y="27" text-anchor="middle">database</text>
+        <path class="flow" d="M208 23 L216 23"/>
+        <rect x="8" y="52" width="304" height="16" rx="4" fill="rgba(110,163,196,.20)"><animate attributeName="opacity" values="1;.25;1" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="8" y="74" width="304" height="16" rx="4" fill="rgba(110,163,196,.20)"><animate attributeName="opacity" values=".25;1;.25" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="8" y="96" width="304" height="16" rx="4" fill="rgba(110,163,196,.20)"><animate attributeName="opacity" values="1;.25;1" dur="3s" begin="1.5s" repeatCount="indefinite"/></rect>
+        <text class="sub" x="16" y="64">row 1 · admin</text><text class="sub" x="16" y="86">row 2 · user</text><text class="sub" x="16" y="108">row 3 · user</text>
+      </svg></div>
         <p>A hands-on SQL injection workflow: detection, enumeration and exploitation by hand before reaching for automation.</p>
         <div class="tags"><span>SQLi</span><span>Web security</span><span>Manual testing</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/04-manual-sqli-methodology.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
@@ -318,6 +364,18 @@
       <div class="card reveal">
         <div class="kind">Lab notes</div>
         <h3>From Source Code Review to Remote Code Execution</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node" x="8" y="14" width="140" height="62" rx="7"/>
+        <rect x="18" y="24" width="90" height="6" rx="3" fill="rgba(255,255,255,.25)"/>
+        <rect x="18" y="38" width="120" height="6" rx="3" fill="#6ea3c4"><animate attributeName="opacity" values="1;.3;1" dur="2.2s" repeatCount="indefinite"/></rect>
+        <rect x="18" y="52" width="70" height="6" rx="3" fill="rgba(255,255,255,.25)"/>
+        <text class="sub" x="18" y="70">unsanitized input</text>
+        <path class="flow" d="M148 45 L186 45"/>
+        <rect class="node hot" x="186" y="14" width="126" height="62" rx="7"/>
+        <text x="196" y="36" fill="#5da46a">$ id</text>
+        <text x="196" y="58">uid=0(root)<animate attributeName="opacity" values="0;1;1;0" dur="3.4s" repeatCount="indefinite"/></text>
+        <text class="sub" x="160" y="100" text-anchor="middle">one parameter, full shell</text>
+      </svg></div>
         <p>A lab walkthrough: following a code path in a training application from a suspicious parameter to remote code execution.</p>
         <div class="tags"><span>Lab</span><span>RCE</span><span>Web security</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/02-git-server-code-review-rce.md" target="_blank" rel="noopener">Read the write-up &rarr;</a>
@@ -345,6 +403,14 @@
       <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>JWT Attacks</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect x="14" y="34" width="86" height="34" rx="8" fill="rgba(110,163,196,.35)"><animate attributeName="opacity" values="1;.45;1" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="117" y="34" width="86" height="34" rx="8" fill="rgba(147,161,189,.35)"><animate attributeName="opacity" values=".45;1;.45" dur="3s" repeatCount="indefinite"/></rect>
+        <rect x="220" y="34" width="86" height="34" rx="8"><animate attributeName="fill" values="rgba(93,164,106,.35);rgba(182,165,142,.55);rgba(93,164,106,.35)" dur="3s" repeatCount="indefinite"/></rect>
+        <text x="57" y="55" text-anchor="middle">header</text><text x="160" y="55" text-anchor="middle">payload</text><text x="263" y="55" text-anchor="middle">signature</text>
+        <text class="sub" x="160" y="20" text-anchor="middle">eyJhbGciOi... · eyJzdWIiOi... · sig</text>
+        <text class="sub" x="263" y="88" text-anchor="middle">tampered<animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></text>
+      </svg></div>
         <p>Algorithm confusion, weak secrets and header injection - how token trust breaks.</p>
         <div class="tags"><span>JWT</span><span>Authentication</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/08-jwt-attacks-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
@@ -352,6 +418,16 @@
       <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>OWASP API Security</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node hot" x="8" y="16" width="196" height="30" rx="6"/>
+        <text x="16" y="35">GET /api/users/<tspan fill="#6ea3c4">1001</tspan></text>
+        <text x="16" y="35" opacity="0">GET /api/users/<tspan fill="#b6a58e">1002</tspan><animate attributeName="opacity" values="0;0;1;1;0" dur="4s" repeatCount="indefinite"/></text>
+        <rect class="node" x="220" y="16" width="92" height="30" rx="6"/><text x="266" y="35" text-anchor="middle">API</text>
+        <path class="flow" d="M204 31 L220 31"/>
+        <rect class="node" x="8" y="66" width="304" height="38" rx="7"/>
+        <text class="sub" x="16" y="82">response: another user's name, email, orders</text>
+        <text class="sub" x="16" y="97">no ownership check on the object id</text>
+      </svg></div>
         <p>Broken object level authorization, mass assignment and the API flaws that scanners miss.</p>
         <div class="tags"><span>API security</span><span>BOLA</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/09-api-security-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
@@ -359,6 +435,14 @@
       <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>Server-Side Template Injection</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node hot" x="30" y="36" width="100" height="40" rx="8"/>
+        <text x="80" y="61" text-anchor="middle" font-size="15">{{7*7}}</text>
+        <path class="flow" d="M130 56 L186 56"/>
+        <rect class="node" x="186" y="36" width="60" height="40" rx="8"/>
+        <text x="216" y="62" text-anchor="middle" font-size="16" fill="#6ea3c4">49<animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></text>
+        <text class="sub" x="160" y="100" text-anchor="middle">the template engine evaluates input</text>
+      </svg></div>
         <p>From a reflected string to code execution: identifying the engine and escaping the sandbox.</p>
         <div class="tags"><span>SSTI</span><span>RCE</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/10-ssti-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
@@ -366,6 +450,14 @@
       <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>SQL Injection</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <text x="10" y="24" fill="#6ea3c4">UNION SELECT</text>
+        <rect x="14" y="88" width="34" height="0" fill="#6ea3c4"><animate attributeName="height" values="0;52;52;0" dur="3.6s" repeatCount="indefinite"/><animate attributeName="y" values="88;36;36;88" dur="3.6s" repeatCount="indefinite"/></rect>
+        <rect x="64" y="88" width="34" height="0" fill="#93a1bd"><animate attributeName="height" values="0;70;70;0" dur="3.6s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="y" values="88;18;18;88" dur="3.6s" begin="0.3s" repeatCount="indefinite"/></rect>
+        <rect x="114" y="88" width="34" height="0" fill="#6ea3c4"><animate attributeName="height" values="0;40;40;0" dur="3.6s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="y" values="88;48;48;88" dur="3.6s" begin="0.6s" repeatCount="indefinite"/></rect>
+        <rect x="164" y="88" width="34" height="0" fill="#b6a58e"><animate attributeName="height" values="0;62;62;0" dur="3.6s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="88;26;26;88" dur="3.6s" begin="0.9s" repeatCount="indefinite"/></rect>
+        <text class="sub" x="240" y="50">column</text><text class="sub" x="240" y="66">count</text><text class="sub" x="240" y="82">first</text>
+      </svg></div>
         <p>UNION attacks, blind extraction and database enumeration across the Academy lab set.</p>
         <div class="tags"><span>SQLi</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/07-sqli-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
@@ -373,6 +465,15 @@
       <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>SSRF</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node" x="8" y="20" width="76" height="34" rx="7"/><text x="46" y="41" text-anchor="middle">browser</text>
+        <rect class="node hot" x="122" y="20" width="76" height="34" rx="7"/><text x="160" y="41" text-anchor="middle">app server</text>
+        <rect class="node" x="122" y="72" width="150" height="34" rx="7"/><text x="197" y="93" text-anchor="middle">169.254.169.254</text>
+        <path id="ssrfp" d="M84 37 L122 37 M160 54 L160 89 L122 89" class="flow"/>
+        <circle r="3.5" fill="#6ea3c4"><animateMotion dur="2.8s" repeatCount="indefinite" path="M84 37 L122 37 M160 54 L160 89 L122 89"/></circle>
+        <text class="sub" x="236" y="41">fetch this URL</text>
+        <text class="sub" x="280" y="93">metadata</text>
+      </svg></div>
         <p>Server-side request forgery against internal services, cloud metadata and allowlist bypasses.</p>
         <div class="tags"><span>SSRF</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/06-ssrf-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
@@ -380,6 +481,19 @@
       <div class="card reveal">
         <div class="kind">Academy</div>
         <h3>Access Control</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node" x="30" y="34" width="120" height="38" rx="8"/>
+        <text x="90" y="58" text-anchor="middle">role: user</text>
+        <text x="90" y="58" text-anchor="middle" opacity="0">role: admin<animate attributeName="opacity" values="0;0;1;1;0" dur="4s" repeatCount="indefinite"/></text>
+        <path class="flow" d="M150 53 L206 53"/>
+        <g>
+          <rect x="216" y="44" width="34" height="28" rx="5" fill="rgba(110,163,196,.3)"/>
+          <path d="M224 44 v-8 a9 9 0 0 1 18 0 v2" fill="none" stroke="#6ea3c4" stroke-width="2.4">
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="4s" repeatCount="indefinite"/>
+          </path>
+        </g>
+        <text class="sub" x="160" y="100" text-anchor="middle">hidden admin panel, no server-side check</text>
+      </svg></div>
         <p>Privilege escalation, IDOR and unprotected functionality - where authorization checks quietly fail.</p>
         <div class="tags"><span>Access control</span><span>IDOR</span></div>
         <a href="https://github.com/chelyshau/security-writeups/blob/main/05-access-control-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
