@@ -19,7 +19,7 @@
   :root{
     --bg:#080a0f; --tile:#10141d; --tile2:#151a24;
     --ink:#e8edf5; --mute:#9aa7b8;
-    --cy:#3ec6d6; --li:#c4b5fd; --pe:#f5c6a5; --gn:#3fb950;
+    --cy:#6ea3c4; --li:#93a1bd; --pe:#b6a58e; --gn:#5da46a;
     --line:rgba(255,255,255,.08);
     --holo:linear-gradient(100deg,var(--cy),var(--li),var(--pe));
     --radius:18px;
@@ -34,10 +34,10 @@
   main{max-width:980px;margin:0 auto;padding:0 22px 80px;position:relative;z-index:1}
 
   /* ambient background glows */
-  .glow{position:fixed;border-radius:50%;filter:blur(110px);opacity:.5;z-index:0;pointer-events:none}
-  .glow.a{width:520px;height:520px;background:rgba(62,198,214,.16);top:-180px;left:-120px}
-  .glow.b{width:460px;height:460px;background:rgba(196,181,253,.13);top:6%;right:-160px}
-  .glow.c{width:420px;height:420px;background:rgba(245,198,165,.08);bottom:-160px;left:32%}
+  .glow{position:fixed;border-radius:50%;filter:blur(110px);opacity:.26;z-index:0;pointer-events:none}
+  .glow.a{width:520px;height:520px;background:rgba(110,163,196,.20);top:-180px;left:-120px}
+  .glow.b{width:460px;height:460px;background:rgba(147,161,189,.16);top:6%;right:-160px}
+  .glow.c{width:420px;height:420px;background:rgba(182,165,142,.10);bottom:-160px;left:32%}
 
   /* ---------- hero ---------- */
   .hero{padding:72px 0 10px;text-align:center}
@@ -63,7 +63,7 @@
     border:1px solid var(--line);color:var(--ink);background:var(--tile);transition:.2s}
   .btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
   .btn.primary{background:var(--holo);color:#0b0e14;border-color:transparent;font-weight:700;
-    box-shadow:0 10px 30px rgba(62,198,214,.25)}
+    box-shadow:0 10px 30px rgba(110,163,196,.18)}
   .status{margin-top:26px;color:var(--gn);font-size:13px;letter-spacing:.05em}
 
   /* ---------- sections ---------- */
@@ -77,7 +77,7 @@
   .card{background:linear-gradient(180deg,var(--tile2),var(--tile));border:1px solid var(--line);
     border-radius:var(--radius);padding:24px;transition:.22s;position:relative;overflow:hidden}
   .card::after{content:"";position:absolute;inset:auto -30% -70% -30%;height:70%;
-    background:radial-gradient(closest-side,rgba(62,198,214,.14),transparent);opacity:0;transition:.25s}
+    background:radial-gradient(closest-side,rgba(110,163,196,.10),transparent);opacity:0;transition:.25s}
   .card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);
     box-shadow:0 18px 40px rgba(0,0,0,.45)}
   .card:hover::after{opacity:1}
@@ -87,7 +87,7 @@
   .card p{margin:0 0 14px;color:var(--mute);font-size:14.5px}
   .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
   .tags span{font-size:12px;color:var(--mute);border:1px solid var(--line);
-    border-radius:999px;padding:2px 10px;background:rgba(62,198,214,.06)}
+    border-radius:999px;padding:2px 10px;background:rgba(110,163,196,.05)}
   .card a{color:var(--cy);text-decoration:none;font-weight:600;font-size:14.5px}
   .card a:hover{text-decoration:underline}
   .focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -140,10 +140,43 @@
   @keyframes dashmove{to{stroke-dashoffset:-24}}
   .diagram .pkt{fill:var(--cy)}
   .diagram .pkt2{fill:var(--li)}
+
+  .term-panel{background:rgba(10,13,19,.72);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:16px;font-size:13.5px;line-height:1.9;overflow:hidden}
+  .term-panel .tp-head{color:var(--mute);margin-bottom:8px}
+  .term-panel .ln{opacity:.14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term-panel .ok{color:var(--gn)}
+  .term-panel .svc{color:var(--cy)}
+  @keyframes logcycle{0%{opacity:.14}6%{opacity:1}78%{opacity:1}92%{opacity:.14}100%{opacity:.14}}
+  .term-panel .ln{animation:logcycle 10s linear infinite}
+  .term-panel .ln:nth-child(2){animation-delay:.9s}
+  .term-panel .ln:nth-child(3){animation-delay:1.8s}
+  .term-panel .ln:nth-child(4){animation-delay:2.7s}
+  .term-panel .ln:nth-child(5){animation-delay:3.6s}
+  .term-panel .ln:nth-child(6){animation-delay:4.5s}
+  .eq-panel{background:linear-gradient(180deg,var(--tile2),var(--tile));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 22px 14px;margin-bottom:16px}
+  .eq-head{color:var(--cy);font-size:13.5px;margin-bottom:14px}
+  .eq{display:flex;gap:14px;align-items:flex-end;height:110px}
+  .eq .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+  .eq .bar{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;
+    background:linear-gradient(180deg,var(--cy),rgba(110,163,196,.25));
+    animation:eqbounce 3.4s ease-in-out infinite}
+  .eq .col:nth-child(2) .bar{animation-delay:.3s;background:linear-gradient(180deg,var(--li),rgba(147,161,189,.25))}
+  .eq .col:nth-child(3) .bar{animation-delay:.6s}
+  .eq .col:nth-child(4) .bar{animation-delay:.9s;background:linear-gradient(180deg,var(--li),rgba(147,161,189,.25))}
+  .eq .col:nth-child(5) .bar{animation-delay:1.2s}
+  .eq .col:nth-child(6) .bar{animation-delay:1.5s;background:linear-gradient(180deg,var(--pe),rgba(182,165,142,.25))}
+  @keyframes eqbounce{0%,100%{height:38%}50%{height:88%}}
+  .eq .col:nth-child(2) .bar{animation-name:eqbounce2}
+  @keyframes eqbounce2{0%,100%{height:70%}50%{height:30%}}
+  .eq .col:nth-child(4) .bar{animation-name:eqbounce2}
+  .eq .lab{font-size:11px;color:var(--mute);text-align:center;line-height:1.3}
   footer{margin-top:72px;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);
     font-size:13.5px;text-align:center}
   footer a{color:var(--cy);text-decoration:none}
   footer a:hover{text-decoration:underline}
+  *{font-weight:400 !important}
 </style>
 </head>
 <body>
@@ -173,6 +206,16 @@
     <div class="path mono">~/focus</div>
     <h2>Focus <span class="serif">areas</span></h2>
     <p class="section-sub">What I test, and how I work.</p>
+    <div class="term-panel mono reveal">
+      <div class="tp-head">$ nmap -sV --top-ports 100 corp.local</div>
+      <div class="ln">PORT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STATE&nbsp;&nbsp;SERVICE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VERSION</div>
+      <div class="ln">22/tcp&nbsp;&nbsp;&nbsp;<span class="ok">open</span>&nbsp;&nbsp;&nbsp;<span class="svc">ssh</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OpenSSH 8.9</div>
+      <div class="ln">80/tcp&nbsp;&nbsp;&nbsp;<span class="ok">open</span>&nbsp;&nbsp;&nbsp;<span class="svc">http</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Apache 2.4</div>
+      <div class="ln">443/tcp&nbsp;&nbsp;<span class="ok">open</span>&nbsp;&nbsp;&nbsp;<span class="svc">https</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nginx 1.24</div>
+      <div class="ln">445/tcp&nbsp;&nbsp;<span class="ok">open</span>&nbsp;&nbsp;&nbsp;<span class="svc">microsoft-ds</span>&nbsp;SMBv3</div>
+      <div class="ln">3389/tcp <span class="ok">open</span>&nbsp;&nbsp;&nbsp;<span class="svc">ms-wbt-server</span> RDP</div>
+    </div>
+
     <div class="focus-grid">
       <div class="focus-item reveal">
         <div class="num mono">01</div>
@@ -236,7 +279,7 @@
         <text class="sub" x="950" y="138" text-anchor="middle">domain admin</text>
         <rect class="node" x="300" y="235" width="150" height="48" rx="10"/>
         <text x="375" y="265" text-anchor="middle" font-size="13.5">user traffic</text>
-        <text x="950" y="265" text-anchor="middle" font-size="12.5" fill="#f5c6a5">goal: full domain compromise</text>
+        <text x="950" y="265" text-anchor="middle" font-size="12.5" fill="#b6a58e">goal: full domain compromise</text>
       </svg>
     </div>
 
@@ -276,6 +319,18 @@
     <div class="path mono">~/academy</div>
     <h2>Academy <span class="serif">series</span></h2>
     <p class="section-sub">First-person notes from PortSwigger Web Security Academy labs: the point of each topic, the patterns that matter, and the checklist I run first now.</p>
+    <div class="eq-panel reveal">
+      <div class="eq-head mono">$ coverage --by-topic</div>
+      <div class="eq">
+        <div class="col"><div class="bar"></div><div class="lab">JWT</div></div>
+        <div class="col"><div class="bar"></div><div class="lab">API</div></div>
+        <div class="col"><div class="bar"></div><div class="lab">SSTI</div></div>
+        <div class="col"><div class="bar"></div><div class="lab">SQLi</div></div>
+        <div class="col"><div class="bar"></div><div class="lab">SSRF</div></div>
+        <div class="col"><div class="bar"></div><div class="lab">Access control</div></div>
+      </div>
+    </div>
+
     <div class="grid">
       <div class="card reveal">
         <div class="kind">Academy</div>
