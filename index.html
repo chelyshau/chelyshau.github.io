@@ -432,6 +432,22 @@
       </div>
       <div class="card reveal">
         <div class="kind">Academy</div>
+        <h3>Insecure Deserialization</h3>
+      <div class="viz"><svg viewBox="0 0 320 118">
+        <rect class="node" x="20" y="34" width="130" height="38" rx="8"/>
+        <text x="85" y="58" text-anchor="middle">admin: b:0</text>
+        <text x="85" y="58" text-anchor="middle" opacity="0">admin: b:1<animate attributeName="opacity" values="0;0;1;1;0" dur="4s" repeatCount="indefinite"/></text>
+        <path class="flow" d="M150 53 L206 53"/>
+        <rect class="node hot" x="216" y="34" width="84" height="38" rx="8"/>
+        <text x="258" y="58" text-anchor="middle">/admin</text>
+        <text class="sub" x="160" y="100" text-anchor="middle">encoded, not signed - the server trusts the object</text>
+      </svg></div>
+        <p>Unsigned serialized objects, client-carried authorization and the sink that rebuilds whatever it is handed.</p>
+        <div class="tags"><span>Deserialization</span><span>PHP</span></div>
+        <a href="https://github.com/chelyshau/security-writeups/blob/main/11-insecure-deserialization-academy-labs.md" target="_blank" rel="noopener">Read the notes &rarr;</a>
+      </div>
+      <div class="card reveal">
+        <div class="kind">Academy</div>
         <h3>SQL Injection</h3>
       <div class="viz"><svg viewBox="0 0 320 118">
         <text x="10" y="24" fill="#6ea3c4">UNION SELECT</text>
